@@ -4,7 +4,19 @@
   "private": true,
   "description": "SNOW RIDERS browser game with WebSocket multiplayer rooms",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "check": "node --check server.js && node scripts/check-html-js.js" },
-  "engines": { "node": ">=18" },
-  "dependencies": { "ws": "^8.18.0" }
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check cloudflare/worker.mjs && node scripts/check-html-js.js",
+    "build:cloudflare": "node scripts/copy-client.js",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }

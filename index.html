@@ -118,7 +118,8 @@ function resolveCourseCollisions(){
  for(const e of courseEvents){if(e.hit||Math.abs(e.distance-dist)>4.8||Math.abs(e.x-x*7)>2.35)continue;
   if(e.type==='crystal'){e.hit=true;e.mesh.visible=false;score+=350;v=Math.min(40,v+2.5);comboUntil=performance.now()+1200;$('combo').textContent='+350 · BOOST';$('combo').style.opacity=1}
   else if(e.type==='rock'){e.hit=true;v=Math.max(8,v*.58);score=Math.max(0,score-100);crashUntil=performance.now()+900;toast('СТОЛКНОВЕНИЕ! СКОРОСТЬ СНИЖЕНА')}
-  else if(e.type==='ramp'&&air===0){e.hit=true;vy=10.5;air=.02;trickPoints=0;rotationTotal=0;toast('ПРЫЖОК С ТРАМПЛИНА!')}\n  else if(e.type==='rail'&&air>0&&keys.grind){e.hit=true;air=0;vy=0;score+=850;v=Math.min(40,v+1.5);comboUntil=performance.now()+1500;$('combo').textContent='RAIL GRIND +850';$('combo').style.opacity=1;toast('GRIND! +850')}
+  else if(e.type==='ramp'&&air===0){e.hit=true;vy=10.5;air=.02;trickPoints=0;rotationTotal=0;toast('ПРЫЖОК С ТРАМПЛИНА!')}
+  else if(e.type==='rail'&&air>0&&keys.grind){e.hit=true;air=0;vy=0;score+=850;v=Math.min(40,v+1.5);comboUntil=performance.now()+1500;$('combo').textContent='RAIL GRIND +850';$('combo').style.opacity=1;toast('GRIND! +850')}
  }
 }
 

@@ -33,7 +33,7 @@ function render3d(){update3d();renderer.render(scene,camera);requestAnimationFra
 onresize=size;init3d();
 document.querySelectorAll('[data-ride]').forEach(b=>b.onclick=()=>{ride=b.dataset.ride;document.querySelectorAll('[data-ride]').forEach(z=>z.classList.toggle('active',z===b));if(player3d){scene.remove(player3d);player3d=makeRider(0xe34f3e,ride);scene.add(player3d)}});
 function show(id){['menu','room','end'].forEach(z=>$(z).classList.toggle('hidden',z!==id))}
-function start(){show('menu');$('menu').classList.add('hidden');active=true;x=0;xVel=0;v=18;dist=score=air=vy=lean=0;trickAngle=trickPoints=0;lastCheckpoint=0;crashUntil=comboUntil=0;keys={};bots.forEach((b,i)=>{b.dist=0;b.x=[-.58,.12,.62][i];b.speed=[25.5,27.2,23.8][i];b.finished=false});bots.forEach(b=>b.mesh.visible=true);courseEvents.forEach(e=>{e.hit=false;e.mesh.visible=true});$('racebar').classList.remove('hidden-ui');$('raceinfo').classList.remove('hidden-ui');$('racefill').style.width='0%';$('raceinfo').textContent='0 / 1 800 м · КОНТРОЛЬНЫЕ ТОЧКИ';$('combo').style.opacity=0}
+function start(){show('menu');$('menu').classList.add('hidden');active=true;x=0;xVel=0;v=18;dist=score=air=vy=lean=0;trickAngle=trickPoints=0;lastCheckpoint=0;crashUntil=comboUntil=0;keys={};bots.forEach((b,i)=>{b.dist=0;b.x=[-.58,.12,.62][i];b.speed=[34.5,36.2,32.8][i];b.finished=false});bots.forEach(b=>b.mesh.visible=true);courseEvents.forEach(e=>{e.hit=false;e.mesh.visible=true});$('racebar').classList.remove('hidden-ui');$('raceinfo').classList.remove('hidden-ui');$('racefill').style.width='0%';$('raceinfo').textContent='0 / 1 800 м · КОНТРОЛЬНЫЕ ТОЧКИ';$('combo').style.opacity=0}
 $('play').onclick=start;$('again').onclick=start;$('home').onclick=()=>{active=false;show('menu');$('racebar').classList.add('hidden-ui');$('raceinfo').classList.add('hidden-ui');bots.forEach(b=>b.mesh.visible=false);courseEvents.forEach(e=>e.mesh.visible=false)};$('online').onclick=()=>show('room');$('back').onclick=()=>show('menu');
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
 function hold(id,k){let e=$(id);e.onpointerdown=a=>{a.preventDefault();keys[k]=true;e.setPointerCapture(a.pointerId)};['pointerup','pointercancel','lostpointercapture'].forEach(n=>e.addEventListener(n,()=>keys[k]=false))}
@@ -45,7 +45,7 @@ function gate(px,py,s){g.save();g.translate(px,py);g.scale(s,s);g.strokeStyle='#
 
 function buildRaceWorld(){
  bots=[];
- for(let i=0;i<3;i++){const rider=makeRider([0x258bd0,0xf0b83e,0x8c65d8][i],i===1?'ski':'board');scene.add(rider);rider.visible=false;bots.push({mesh:rider,dist:0,x:[-.58,.12,.62][i],speed:[25.5,27.2,23.8][i],phase:i*2.1,finished:false})}
+ for(let i=0;i<3;i++){const rider=makeRider([0x258bd0,0xf0b83e,0x8c65d8][i],i===1?'ski':'board');scene.add(rider);rider.visible=false;bots.push({mesh:rider,dist:0,x:[-.58,.12,.62][i],speed:[34.5,36.2,32.8][i],phase:i*2.1,finished:false})}
  courseEvents=[];
  for(let i=0;i<26;i++){
   const d=85+i*66,lane=Math.sin(i*2.37)*.72,type=i%5===0?'crystal':i%4===0?'ramp':'rock',group=new THREE.Group();group.visible=false;scene.add(group);
@@ -58,7 +58,7 @@ function buildRaceWorld(){
 }
 function updateRaceWorld(dt){
  for(const e of courseEvents){const ahead=e.distance-dist;e.mesh.position.set(e.x,0,-ahead*.7);e.mesh.visible=ahead>-25&&ahead<230;if(e.type==='crystal')e.mesh.rotation.y+=dt*1.8;if(e.type==='checkpoint'&&!e.hit&&ahead<=0){e.hit=true;lastCheckpoint=e.distance;score+=250;toast('КОНТРОЛЬНАЯ ТОЧКА +250')}}
- for(const b of bots){if(active){b.dist+=b.speed*dt;b.x=Math.max(-.82,Math.min(.82,Math.sin(b.dist*.012+b.phase)*.55+Math.sin(b.dist*.004+b.phase)*.2));b.speed=25+Math.sin(b.dist*.008+b.phase)*3.2+(b.dist<dist?-0.6:0)}b.mesh.position.set(b.x*7,-.8,-(b.dist-dist)*.7);b.mesh.rotation.z=-Math.cos(b.dist*.012+b.phase)*.12}
+ for(const b of bots){if(active){b.dist+=b.speed*dt;b.x=Math.max(-.82,Math.min(.82,Math.sin(b.dist*.012+b.phase)*.55+Math.sin(b.dist*.004+b.phase)*.2));b.speed=34+Math.sin(b.dist*.008+b.phase)*3.4+(b.dist<dist?-0.6:0)}b.mesh.position.set(b.x*7,-.8,-(b.dist-dist)*.7);b.mesh.rotation.z=-Math.cos(b.dist*.012+b.phase)*.12}
  const place=1+bots.filter(b=>b.dist>dist).length;$('rank').textContent=place+'/4';$('racefill').style.width=Math.min(100,dist/1800*100)+'%';$('raceinfo').textContent=Math.min(1800,Math.floor(dist)).toLocaleString('ru-RU')+' / 1 800 м · КП '+Math.floor(lastCheckpoint/270)+'/6';
 }
 function resolveCourseCollisions(){

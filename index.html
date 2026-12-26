@@ -30,7 +30,7 @@
 (()=>{const $=x=>document.getElementById(x),c=$('c');let w,h,d=1,active=false,xVel=0,myPlayerId='guest_'+Math.random().toString(36).slice(2,10),ride='board',x=0,v=18,dist=0,score=0,air=0,vy=0,lean=0,keys={},flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+1})),last=performance.now(),ws=null,roomCode='',isReady=false,isHost=false,lastNet=0,remotePlayers=new Map();
 
 let renderer,scene,camera,world,player3d,remote3d=new Map(),snowBits=[],bots=[],courseEvents=[],trickAngle=0,trickPoints=0,comboUntil=0,crashUntil=0,lastCheckpoint=0,settings={camera:'follow',quality:'high',fps:60,shadows:'medium',distance:12,height:7,fov:62,draw:260,snow:70,sensitivity:1},cameraYaw=0,cameraPitch=.15,lastRender=0,fpsFrames=0,fpsStamp=0,currentFps=0,settingsWasActive=false,roadMesh=null,roadBase=[];
-function size(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;if(renderer){renderer.setPixelRatio(d);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}
+function size(){const ratio={low:.72,medium:.9,high:1.15,ultra:1.35}[settings.quality]||1.15;d=Math.min(devicePixelRatio||1,ratio);w=innerWidth;h=innerHeight;if(renderer){renderer.setPixelRatio(d);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}
 function mat(color,rough=.9,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
 function mesh(geo,material,parent=world,x=0,y=0,z=0){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 const snowMat=mat(0xeaf5fa),iceMat=mat(0xc9e0eb),darkPine=mat(0x17463f),pine2=mat(0x246653),wood=mat(0x72563f),roof=mat(0x344c5c),glass=mat(0x8dd9ef,.25,.15),red=mat(0xe84e43),blue=mat(0x278bd0),metal=mat(0x536b79,.45,.65),rockMat=mat(0x778b94),boardMat=mat(0x172b3c,.45,.2),skin=mat(0xe7b99b),pants=mat(0x182b3a),white=mat(0xf8fdff);
@@ -57,7 +57,7 @@ onresize=size;init3d();
   const ratio=Math.min(devicePixelRatio||1,q.ratio);
   renderer.setPixelRatio(ratio);renderer.setSize(innerWidth,innerHeight,false);
   const shadow=settings.shadows!=='off';renderer.shadowMap.enabled=shadow;
-  if(shadow){renderer.shadowMap.type=THREE.PCFSoftShadowMap;const sun=scene.children.find(o=>o.isDirectionalLight);if(sun){const map=settings.shadows==='high'?q.shadow:settings.shadows==='medium'?512:256;sun.shadow.mapSize.set(map,map);sun.shadow.needsUpdate=true}}
+  if(shadow){renderer.shadowMap.type=THREE.PCFSoftShadowMap;const sun=scene.children.find(o=>o.isDirectionalLight);if(sun){const map=settings.shadows==='high'?q.shadow:settings.shadows==='medium'?512:256;sun.shadow.mapSize.set(map,map);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}sun.shadow.needsUpdate=true}}
   scene.fog.far=Math.min(settings.draw,q.far+Math.max(0,settings.draw-q.far));camera.far=settings.draw+120;camera.fov=settings.fov;camera.updateProjectionMatrix();
   snowBits.forEach((p,i)=>p.visible=i<Math.round(snowBits.length*settings.snow/100));
   $('camMode').value=settings.camera;$('quality').value=settings.quality;$('fpsLimit').value=String(settings.fps);$('shadowQuality').value=settings.shadows;

@@ -102,7 +102,8 @@ function buildRaceWorld(){
  for(let i=0;i<26;i++){
   const d=85+i*66,lane=Math.sin(i*2.37)*.72,type=i%7===0?'rail':i%5===0?'crystal':i%4===0?'ramp':'rock',group=new THREE.Group();group.visible=false;scene.add(group);
   if(type==='crystal'){mesh(new THREE.OctahedronGeometry(.72,0),mat(0x54e8ff,.22,.35),group,0,1.2,0);mesh(new THREE.TorusGeometry(.9,.06,7,18),mat(0xe5fbff,.3,.2),group,0,1.2,0)}
-  else if(type==='rail'){mesh(new THREE.CylinderGeometry(.11,.11,7.2,10),metal,group,0,.72,0).rotation.z=Math.PI/2;for(const side of [-1,1])mesh(new THREE.BoxGeometry(.22,.75,.22),red,group,side*3.25,.32,0);mesh(new THREE.BoxGeometry(7.5,.12,.22),white,group,0,1.12,0)}\n  else if(type==='ramp'){const ramp=mesh(new THREE.BoxGeometry(5.2,.65,5),iceMat,group,0,.2,0);ramp.rotation.x=-.22;mesh(new THREE.BoxGeometry(5.2,.15,.4),white,group,0,.62,-2.1);for(const side of [-1,1]){mesh(new THREE.BoxGeometry(.16,.42,5.2),red,group,side*2.58,.48,0);mesh(new THREE.BoxGeometry(.2,.2,.3),white,group,side*2.58,.78,-2.2)}}
+  else if(type==='rail'){mesh(new THREE.CylinderGeometry(.11,.11,7.2,10),metal,group,0,.72,0).rotation.z=Math.PI/2;for(const side of [-1,1])mesh(new THREE.BoxGeometry(.22,.75,.22),red,group,side*3.25,.32,0);mesh(new THREE.BoxGeometry(7.5,.12,.22),white,group,0,1.12,0)}
+  else if(type==='ramp'){const ramp=mesh(new THREE.BoxGeometry(5.2,.65,5),iceMat,group,0,.2,0);ramp.rotation.x=-.22;mesh(new THREE.BoxGeometry(5.2,.15,.4),white,group,0,.62,-2.1);for(const side of [-1,1]){mesh(new THREE.BoxGeometry(.16,.42,5.2),red,group,side*2.58,.48,0);mesh(new THREE.BoxGeometry(.2,.2,.3),white,group,side*2.58,.78,-2.2)}}
   else{const rock=mesh(new THREE.DodecahedronGeometry(1.15,1),mat(0x718995),group,0,.75,0);rock.scale.set(1.25,.8,1.1);mesh(new THREE.SphereGeometry(.72,10,7),snowMat,group,0,1.38,-.08)}
   courseEvents.push({distance:d,x:lane*5.7,type,mesh:group,hit:false});
  }

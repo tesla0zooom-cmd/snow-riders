@@ -31,11 +31,11 @@ function broadcast(room, data, except = null) {
 function updateRoom(room) {
   broadcast(room, { type: 'room_update', room: room.code, hostId: room.hostId, players: roomPlayers(room) });
 }
-function leave(ws) {
+function leave(ws, disconnect = false) {
   const client = clients.get(ws);
   if (!client || !client.room) return;
   const room = rooms.get(client.room);
-  clients.delete(ws);
+  if (disconnect) clients.delete(ws);
   client.room = null;
   if (!room) return;
   room.players.delete(client.playerId);
@@ -136,8 +136,8 @@ wss.on('connection', ws => {
       if (message) broadcast(room, { type: msg.type, playerId: client.playerId, nickname: player.nickname, message }, ws);
     }
   });
-  ws.on('close', () => leave(ws));
-  ws.on('error', () => leave(ws));
+  ws.on('close', () => leave(ws, true));
+  ws.on('error', () => leave(ws, true));
 });
 const heartbeat = setInterval(() => {
   for (const ws of wss.clients) {
